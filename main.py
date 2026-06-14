@@ -37,6 +37,7 @@ def main() -> None:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+            
         
         # Update game state
         updatable.update(dt)
@@ -47,6 +48,11 @@ def main() -> None:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for bullet in shots:
+                if bullet.collides_with(obj):
+                    log_event("asteroid_shot")
+                    obj.split()
+                    bullet.kill()
 
         # Draw frame
         screen.fill("black")
